@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แอปช่วยสอน Tense ภาษาอังกฤษ</title>
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --purple: #CBAACB;
+            --pink: #FFD3DA;
+            --blue: #A2E1E6;
+            --yellow: #FFF8D6;
+            --primary: var(--purple);
+            --secondary: var(--pink);
+            --info: var(--blue);
+            --warning: var(--yellow);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, var(--blue), var(--pink));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2 {
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-pastel {
+            color: #fff;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pastel:hover {
+            opacity: 0.8;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            border-radius: 15px;
+            border: none;
+            background-color: var(--warning);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid var(--primary);
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 0.25rem var(--primary) !important;
+            border-color: var(--primary);
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 10px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1050;
+        }
+
+        .toast {
+            background-color: var(--info);
+            color: #fff;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Auth Page -->
+    <div id="auth-page" class="container">
+        <h1 class="text-center">แอปช่วยสอน Tense ภาษาอังกฤษ</h1>
+        <div class="d-flex justify-content-center mb-4">
+            <ul class="nav nav-pills" id="auth-tab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">เข้าสู่ระบบ</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">สมัครสมาชิก</button>
+                </li>
+            </ul>
+        </div>
+        <div class="tab-content" id="auth-tab-content">
+            <!-- Login Form -->
+            <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">อีเมล</label>
+                        <input type="email" class="form-control" id="login-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label">รหัสผ่าน</label>
+                        <input type="password" class="form-control" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-pastel w-100 mt-3">เข้าสู่ระบบ</button>
+                </form>
+            </div>
+            <!-- Register Form -->
+            <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                <form id="register-form">
+                    <div class="mb-3">
+                        <label for="register-email" class="form-label">อีเมล</label>
+                        <input type="email" class="form-control" id="register-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="register-password" class="form-label">รหัสผ่าน</label>
+                        <input type="password" class="form-control" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-pastel w-100 mt-3">สมัครสมาชิก</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Page -->
+    <div id="app-page" class="container hidden">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Tense Tutor</h1>
+            <button id="logout-btn" class="btn btn-sm btn-outline-danger">ออกจากระบบ</button>
+        </div>
+        <div class="row">
+            <!-- Tense Converter Section -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4">
+                    <h2>แปลงประโยค Tense</h2>
+                    <div class="mb-3">
+                        <label for="input-sentence" class="form-label">ประโยคต้นฉบับ</label>
+                        <input type="text" class="form-control" id="input-sentence" placeholder="เช่น I eat an apple.">
+                    </div>
+                    <div class="mb-3">
+                        <label for="tense-select" class="form-label">เลือก Tense ที่ต้องการ</label>
+                        <select class="form-select" id="tense-select"></select>
+                    </div>
+                    <button id="convert-btn" class="btn btn-pastel w-100 mb-3">แปลง Tense</button>
+                    <div id="output-box" class="card p-3 d-none">
+                        <p class="mb-1"><strong>ประโยคที่แปลงแล้ว:</strong> <span id="converted-sentence"></span></p>
+                        <p class="mb-0"><strong>คำอธิบาย:</strong> <span id="explanation"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4">
+                    <h2>แบบทดสอบ Tense</h2>
+                    <div id="quiz-question" class="mb-3"></div>
+                    <div id="quiz-options" class="mb-3"></div>
+                    <button id="quiz-submit-btn" class="btn btn-pastel w-100 mb-3">ส่งคำตอบ</button>
+                    <div id="quiz-result" class="card p-3 d-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRUD Section for community sentences -->
+        <hr>
+        <div class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="mb-0">ตัวอย่างประโยคจากชุมชน</h2>
+                <button type="button" class="btn btn-pastel" data-bs-toggle="modal" data-bs-target="#addSentenceModal">
+                    เพิ่มประโยคใหม่
+                </button>
+            </div>
+            <div id="community-sentences" class="row">
+                <!-- Realtime data will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Sentence Modal -->
+    <div class="modal fade" id="addSentenceModal" tabindex="-1" aria-labelledby="addSentenceModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addSentenceModalLabel">เพิ่มประโยคใหม่</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-sentence-form">
+                        <div class="mb-3">
+                            <label for="new-sentence" class="form-label">ประโยค</label>
+                            <input type="text" class="form-control" id="new-sentence" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-tense" class="form-label">Tense</label>
+                            <select class="form-select" id="new-tense" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="new-explanation" class="form-label">คำอธิบาย</label>
+                            <textarea class="form-control" id="new-explanation" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-pastel">บันทึก</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Sentence Modal -->
+    <div class="modal fade" id="editSentenceModal" tabindex="-1" aria-labelledby="editSentenceModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editSentenceModalLabel">แก้ไขประโยค</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-sentence-form">
+                        <div class="mb-3">
+                            <label for="edit-sentence" class="form-label">ประโยค</label>
+                            <input type="text" class="form-control" id="edit-sentence" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-tense" class="form-label">Tense</label>
+                            <select class="form-select" id="edit-tense" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-explanation" class="form-label">คำอธิบาย</label>
+                            <textarea class="form-control" id="edit-explanation" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-pastel">บันทึกการแก้ไข</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container for notifications -->
+    <div class="toast-container">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-body d-flex align-items-center justify-content-between">
+                <span id="toast-message"></span>
+                <button type="button" class="btn-close ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Firebase SDKs -->
+    <script type="module">
+        // Firebase modules import
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+        import { getDatabase, ref, push, onValue, update, remove, set } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXHiR0_GWQC_82AxtKGqbkbudOeWoIOY8",
+            authDomain: "project-da84a.firebaseapp.com",
+            databaseURL: "https://project-da84a-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "project-da84a",
+            storageBucket: "project-da84a.firebasestorage.app",
+            messagingSenderId: "1017572364948",
+            appId: "1:1017572364948:web:31e6e1b62c5a6e6d01da81",
+            measurementId: "G-749CH29CKT"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        // UI Elements
+        const authPage = document.getElementById('auth-page');
+        const appPage = document.getElementById('app-page');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const inputSentence = document.getElementById('input-sentence');
+        const tenseSelect = document.getElementById('tense-select');
+        const convertBtn = document.getElementById('convert-btn');
+        const outputBox = document.getElementById('output-box');
+        const convertedSentence = document.getElementById('converted-sentence');
+        const explanation = document.getElementById('explanation');
+        const communitySentences = document.getElementById('community-sentences');
+        const addSentenceForm = document.getElementById('add-sentence-form');
+        const newTenseSelect = document.getElementById('new-tense');
+        const quizQuestion = document.getElementById('quiz-question');
+        const quizOptions = document.getElementById('quiz-options');
+        const quizSubmitBtn = document.getElementById('quiz-submit-btn');
+        const quizResult = document.getElementById('quiz-result');
+        const toast = new bootstrap.Toast(document.getElementById('liveToast'));
+        const toastMessage = document.getElementById('toast-message');
+
+        const editSentenceModal = new bootstrap.Modal(document.getElementById('editSentenceModal'));
+        const editSentenceForm = document.getElementById('edit-sentence-form');
+        const editSentenceInput = document.getElementById('edit-sentence');
+        const editTenseSelect = document.getElementById('edit-tense');
+        const editExplanationInput = document.getElementById('edit-explanation');
+
+        let currentQuizIndex = 0;
+        let score = 0;
+        let currentEditingKey = null; // Store the key of the item being edited
+
+        // Tense Rules Data
+        const tenses = {
+            "Present Simple": {
+                name: "Present Simple Tense",
+                rule: "S + V1 (s/es)",
+                usage: "ใช้กับเหตุการณ์ที่เกิดขึ้นเป็นประจำ, ข้อเท็จจริง, หรือตารางเวลา",
+                keywords: ["every day", "always", "often", "usually"],
+                convert: (sentence) => {
+                    const parts = sentence.toLowerCase().trim().split(' ');
+                    const subject = parts[0];
+                    const rest = parts.slice(1).join(' ');
+                    const verb = parts[1];
+                    const isThirdPerson = ['he', 'she', 'it'].includes(subject);
+                    let convertedVerb = verb;
+                    if (isThirdPerson) {
+                        if (['s', 'sh', 'ch', 'x', 'z', 'o'].some(end => verb.endsWith(end))) {
+                            convertedVerb += 'es';
+                        } else if (verb.endsWith('y') && !['a', 'e', 'i', 'o', 'u'].includes(verb[verb.length - 2])) {
+                            convertedVerb = verb.slice(0, -1) + 'ies';
+                        } else {
+                            convertedVerb += 's';
+                        }
+                    }
+                    return `${subject} ${convertedVerb} ${parts.slice(2).join(' ')}.`;
+                }
+            },
+            "Present Continuous": {
+                name: "Present Continuous Tense",
+                rule: "S + is/am/are + Ving",
+                usage: "ใช้กับเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด",
+                keywords: ["now", "right now", "at the moment"],
+                convert: (sentence) => {
+                    const parts = sentence.toLowerCase().trim().split(' ');
+                    const subject = parts[0];
+                    const verb = parts[1];
+                    let auxiliary;
+                    if (subject === 'i') auxiliary = 'am';
+                    else if (['he', 'she', 'it'].includes(subject)) auxiliary = 'is';
+                    else auxiliary = 'are';
+                    return `${subject} ${auxiliary} ${verb}ing ${parts.slice(2).join(' ')}.`;
+                }
+            },
+            "Past Simple": {
+                name: "Past Simple Tense",
+                rule: "S + V2",
+                usage: "ใช้กับเหตุการณ์ที่เกิดขึ้นและจบลงแล้วในอดีต",
+                keywords: ["yesterday", "last week", "a month ago"],
+                convert: (sentence) => {
+                    const parts = sentence.toLowerCase().trim().split(' ');
+                    // This is a simplified conversion. For real app, need a comprehensive V2 list.
+                    return `${parts[0]} ate ${parts.slice(2).join(' ')}.`;
+                }
+            }
+        };
+
+        const quizQuestions = [
+            {
+                question: "She ____ to school every day.",
+                options: ["go", "goes", "went", "going"],
+                answer: "goes"
+            },
+            {
+                question: "They ____ playing football now.",
+                options: ["is", "am", "are", "was"],
+                answer: "are"
+            },
+            {
+                question: "I ____ an apple yesterday.",
+                options: ["eat", "eats", "ate", "eating"],
+                answer: "ate"
+            }
+        ];
+
+        // Functions
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.show();
+        }
+
+        function togglePages(pageId) {
+            authPage.classList.add('hidden');
+            appPage.classList.add('hidden');
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        // Auth
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("User is signed in: ", user.email);
+                togglePages('app-page');
+                loadQuiz();
+                loadTenseOptions();
+            } else {
+                console.log("User is signed out.");
+                togglePages('auth-page');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = e.target['login-email'].value;
+            const password = e.target['login-password'].value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast("เข้าสู่ระบบสำเร็จ!");
+            } catch (error) {
+                console.error("Login Error:", error.code, error.message);
+                showToast("เข้าสู่ระบบไม่สำเร็จ: " + error.message);
+            }
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = e.target['register-email'].value;
+            const password = e.target['register-password'].value;
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                showToast("สมัครสมาชิกสำเร็จ!");
+            } catch (error) {
+                console.error("Register Error:", error.code, error.message);
+                showToast("สมัครสมาชิกไม่สำเร็จ: " + error.message);
+            }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                showToast("ออกจากระบบแล้ว");
+            } catch (error) {
+                console.error("Logout Error:", error.message);
+                showToast("ไม่สามารถออกจากระบบได้: " + error.message);
+            }
+        });
+
+        // Tense Converter
+        function loadTenseOptions() {
+            tenseSelect.innerHTML = `<option selected disabled>เลือก Tense</option>`;
+            newTenseSelect.innerHTML = `<option selected disabled>เลือก Tense</option>`;
+            editTenseSelect.innerHTML = `<option selected disabled>เลือก Tense</option>`;
+            for (const tense in tenses) {
+                const option = `<option value="${tense}">${tenses[tense].name}</option>`;
+                tenseSelect.innerHTML += option;
+                newTenseSelect.innerHTML += option;
+                editTenseSelect.innerHTML += option;
+            }
+        }
+
+        convertBtn.addEventListener('click', () => {
+            const sentence = inputSentence.value;
+            const selectedTense = tenseSelect.value;
+            if (sentence && selectedTense) {
+                const tenseData = tenses[selectedTense];
+                const converted = tenseData.convert(sentence);
+                convertedSentence.textContent = converted;
+                explanation.textContent = `${tenseData.usage} (${tenseData.rule})`;
+                outputBox.classList.remove('d-none');
+            } else {
+                showToast("กรุณากรอกประโยคและเลือก Tense!");
+            }
+        });
+
+        // Quiz Logic
+        function loadQuiz() {
+            if (quizQuestions.length === 0) {
+                quizQuestion.textContent = "ไม่มีคำถามในขณะนี้";
+                quizOptions.innerHTML = '';
+                quizSubmitBtn.disabled = true;
+                return;
+            }
+
+            const currentQuestion = quizQuestions[currentQuizIndex];
+            quizQuestion.innerHTML = `<strong>${currentQuestion.question}</strong>`;
+            quizOptions.innerHTML = '';
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = "btn btn-outline-secondary w-100 my-1";
+                button.dataset.option = option;
+                quizOptions.appendChild(button);
+            });
+            quizSubmitBtn.disabled = false;
+            quizResult.classList.add('d-none');
+        }
+
+        quizOptions.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                const allButtons = quizOptions.querySelectorAll('button');
+                allButtons.forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+            }
+        });
+
+        quizSubmitBtn.addEventListener('click', () => {
+            const selectedOption = quizOptions.querySelector('button.active');
+            if (!selectedOption) {
+                showToast("กรุณาเลือกคำตอบก่อน!");
+                return;
+            }
+
+            const userAnswer = selectedOption.dataset.option;
+            const correctAnswer = quizQuestions[currentQuizIndex].answer;
+            const isCorrect = userAnswer === correctAnswer;
+
+            const resultText = isCorrect ? "ถูกต้อง!" : `ไม่ถูกต้อง. คำตอบที่ถูกคือ "${correctAnswer}"`;
+            quizResult.textContent = resultText;
+            quizResult.classList.remove('d-none');
+            quizResult.classList.remove('bg-danger', 'bg-success');
+            quizResult.classList.add(isCorrect ? 'bg-success' : 'bg-danger');
+
+            currentQuizIndex++;
+            if (currentQuizIndex < quizQuestions.length) {
+                setTimeout(() => {
+                    loadQuiz();
+                }, 2000);
+            } else {
+                quizQuestion.textContent = "แบบทดสอบเสร็จสิ้น";
+                quizOptions.innerHTML = '';
+                quizSubmitBtn.disabled = true;
+            }
+        });
+
+        // Realtime Database CRUD
+        const dbRef = ref(db, 'community_sentences');
+        let currentData = {}; // Cache data for editing
+
+        // READ: Realtime data display
+        onValue(dbRef, (snapshot) => {
+            const data = snapshot.val();
+            currentData = data || {};
+            communitySentences.innerHTML = '';
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    const sentence = data[key];
+                    const colDiv = document.createElement('div');
+                    colDiv.className = 'col-md-6 mb-3';
+                    colDiv.innerHTML = `
+                        <div class="card p-3 h-100">
+                            <p class="mb-1"><strong>ประโยค:</strong> ${sentence.sentence}</p>
+                            <p class="mb-1"><strong>Tense:</strong> ${sentence.tense}</p>
+                            <p class="mb-2"><strong>คำอธิบาย:</strong> ${sentence.explanation}</p>
+                            <div class="d-flex justify-content-end">
+                                <button class="btn btn-sm btn-outline-info me-2 edit-btn" data-key="${key}" data-bs-toggle="modal" data-bs-target="#editSentenceModal">แก้ไข</button>
+                                <button class="btn btn-sm btn-outline-danger delete-btn" data-key="${key}">ลบ</button>
+                            </div>
+                        </div>
+                    `;
+                    communitySentences.appendChild(colDiv);
+                });
+            } else {
+                communitySentences.innerHTML = `<p class="text-center text-muted">ยังไม่มีประโยคตัวอย่างในตอนนี้</p>`;
+            }
+        });
+
+        // CREATE: Add new sentence
+        addSentenceForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newSentence = e.target['new-sentence'].value;
+            const newTense = e.target['new-tense'].value;
+            const newExplanation = e.target['new-explanation'].value;
+
+            try {
+                await push(dbRef, {
+                    sentence: newSentence,
+                    tense: newTense,
+                    explanation: newExplanation
+                });
+                showToast("เพิ่มประโยคใหม่เรียบร้อยแล้ว!");
+                addSentenceForm.reset();
+                bootstrap.Modal.getInstance(document.getElementById('addSentenceModal')).hide();
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                showToast("ไม่สามารถเพิ่มประโยคได้: " + error.message);
+            }
+        });
+
+        // EDIT: Handle edit button click
+        communitySentences.addEventListener('click', (e) => {
+            if (e.target.classList.contains('edit-btn')) {
+                const key = e.target.dataset.key;
+                const sentenceToEdit = currentData[key];
+                if (sentenceToEdit) {
+                    currentEditingKey = key;
+                    editSentenceInput.value = sentenceToEdit.sentence;
+                    editTenseSelect.value = sentenceToEdit.tense;
+                    editExplanationInput.value = sentenceToEdit.explanation;
+                    editSentenceModal.show();
+                }
+            }
+        });
+
+        // UPDATE: Update a sentence
+        editSentenceForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentEditingKey) return;
+
+            const updatedSentence = editSentenceInput.value;
+            const updatedTense = editTenseSelect.value;
+            const updatedExplanation = editExplanationInput.value;
+
+            try {
+                const itemRef = ref(db, 'community_sentences/' + currentEditingKey);
+                await update(itemRef, {
+                    sentence: updatedSentence,
+                    tense: updatedTense,
+                    explanation: updatedExplanation
+                });
+                showToast("แก้ไขประโยคเรียบร้อยแล้ว!");
+                editSentenceModal.hide();
+            } catch (error) {
+                console.error("Error updating document: ", error);
+                showToast("ไม่สามารถแก้ไขประโยคได้: " + error.message);
+            } finally {
+                currentEditingKey = null;
+            }
+        });
+
+        // DELETE: Remove a sentence
+        communitySentences.addEventListener('click', (e) => {
+            if (e.target.classList.contains('delete-btn')) {
+                const key = e.target.dataset.key;
+                if (confirm('คุณแน่ใจหรือไม่ว่าต้องการลบประโยคนี้?')) {
+                    const itemRef = ref(db, 'community_sentences/' + key);
+                    remove(itemRef)
+                        .then(() => showToast("ลบประโยคเรียบร้อยแล้ว"))
+                        .catch(error => {
+                            console.error("Error removing document: ", error);
+                            showToast("ไม่สามารถลบประโยคได้: " + error.message);
+                        });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
